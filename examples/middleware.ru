@@ -1,5 +1,5 @@
 # sample stand-alone rackup application for Raindrops::Middleware
-require 'rack/lobster'
+require 'rackup/lobster'
 require 'raindrops'
 use Raindrops::Middleware
-run Rack::Lobster.new
+run Rackup::Lobster.new

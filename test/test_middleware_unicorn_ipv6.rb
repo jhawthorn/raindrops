@@ -18,7 +18,7 @@ class TestMiddlewareUnicornIPv6 < Test::Unit::TestCase
   def test_auto_listener
     @app = Rack::Builder.new do
       use Raindrops::Middleware
-      run Rack::Lobster.new
+      run Rackup::Lobster.new
     end
     @srv = fork { Unicorn::HttpServer.new(@app, @opts).start.join }
     s = TCPSocket.new @host, @port

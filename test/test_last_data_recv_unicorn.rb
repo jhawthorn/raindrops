@@ -36,7 +36,7 @@ class TestLastDataRecvUnicorn < Test::Unit::TestCase
       Thread.abort_on_exception = true
       app = %q!Rack::Builder.new do
         map("/ldr") { run Raindrops::LastDataRecv.new }
-        map("/") { run Rack::Lobster.new }
+        map("/") { run Rackup::Lobster.new }
       end.to_app!
       def app.arity; 0; end
       def app.call; eval self; end
