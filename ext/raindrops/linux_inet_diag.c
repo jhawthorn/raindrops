@@ -4,18 +4,17 @@
 #include "my_fileno.h"
 #ifdef __linux__
 
-#ifdef HAVE_RB_THREAD_IO_BLOCKING_REGION
-/* Ruby 1.9.3 and 2.0.0 */
-VALUE rb_thread_io_blocking_region(rb_blocking_function_t *, void *, int);
-#  define rd_fd_region(fn,data,fd) \
-	rb_thread_io_blocking_region((fn),(data),(fd))
-#elif defined(HAVE_RB_THREAD_CALL_WITHOUT_GVL) && \
+#if defined(HAVE_RB_THREAD_CALL_WITHOUT_GVL) && \
 	defined(HAVE_RUBY_THREAD_H) && HAVE_RUBY_THREAD_H
-/* in case Ruby 2.0+ ever drops rb_thread_io_blocking_region: */
 #  include <ruby/thread.h>
 #  define COMPAT_FN (void *(*)(void *))
 #  define rd_fd_region(fn,data,fd) \
 	rb_thread_call_without_gvl(COMPAT_FN(fn),(data),RUBY_UBF_IO,NULL)
+#elif defined(HAVE_RB_THREAD_IO_BLOCKING_REGION)
+/* Ruby 1.9.3 and 2.0.0 */
+VALUE rb_thread_io_blocking_region(rb_blocking_function_t *, void *, int);
+#  define rd_fd_region(fn,data,fd) \
+	rb_thread_io_blocking_region((fn),(data),(fd))
 #else
 #  error Ruby <= 1.8 not supported
 #endif
