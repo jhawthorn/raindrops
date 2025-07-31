@@ -614,7 +614,7 @@ static int drop_placeholders(st_data_t k, st_data_t v, st_data_t ign)
 static VALUE tcp_listener_stats(int argc, VALUE *argv, VALUE self)
 {
 	VALUE rv = rb_hash_new();
-	struct nogvl_args args;
+	struct nogvl_args args = {0};
 	VALUE addrs, sock;
 
 	rb_scan_args(argc, argv, "02", &addrs, &sock);
